@@ -1,0 +1,1 @@
+# joplin-search-provider.io
