@@ -20,9 +20,13 @@ jobs:
 
       - name: Get release
         run: |
-          test -n "$RELEASE_TAG"
-          curl -fL "https://github.com/Hans-4/joplin-search-provider/releases/download/${RELEASE_TAG}/joplin-search-provider-${RELEASE_TAG}.el10.x86_64.rpm" \
-            -o "repo/packages/joplin-search-provider-${RELEASE_TAG}.el10.x86_64.rpm"
+          set -euo pipefail
+          VERSION="${RELEASE_TAG#v}"
+          RPM="joplin-search-provider-${VERSION}-1.el10.x86_64.rpm"
+
+          curl -fL \
+            "https://github.com/Hans-4/joplin-search-provider/releases/download/${RELEASE_TAG}/${RPM}" \
+            -o "repo/packages/${RPM}"
 
       - name: Create repodata
         run: createrepo_c repo/packages/
