@@ -4,17 +4,17 @@
 # Purpose: Write simple HTML directory listings for a Pages-hosted DNF repo.
 #   GitHub Pages has no autoindex; without index.html a browser 404s on dirs.
 # Usage:   ./scripts/generate-repo-index.sh SITE_DIR
-# Needs:   bash, find; SITE_DIR/repo/ must exist (RPMs optional).
+# Needs:   bash, find; SITE_DIR/repo/packages/ must exist (RPMs optional).
 # CI:      Yes. Called from publish-rpm-repo.yml after createrepo_c.
 set -euo pipefail
 
 SITE_DIR="${1:?usage: $0 SITE_DIR}"
-REPO_DIR="$SITE_DIR/repo"
+REPO_DIR="$SITE_DIR/repo/packages"
 test -d "$REPO_DIR"
 
 OWNER="${PAGES_OWNER:-USER}"
 REPO_NAME="${PAGES_REPO:-REPO}"
-repo_url="https://${OWNER}.github.io/${REPO_NAME}/repo/"
+repo_url="https://${OWNER}.github.io/${REPO_NAME}/repo/packages/"
 generated_at="$(date -u +'%Y-%m-%d %H:%M UTC')"
 
 : > "$SITE_DIR/.nojekyll"
@@ -92,8 +92,8 @@ write_root_index() {
 <h1>${REPO_NAME}</h1>
 <p>Static DNF/yum repository on GitHub Pages.</p>
 <ul>
-  <li><a href="repo/">Package repository (<code>repo/</code>)</a></li>
-  <li><a href="repo/repodata/repomd.xml"><code>repodata/repomd.xml</code></a></li>
+  <li><a href="repo/packages/">Package repository (<code>repo/packages/</code>)</a></li>
+  <li><a href="repo/packages/repodata/repomd.xml"><code>repodata/repomd.xml</code></a></li>
   <li><a href="RPM-GPG-KEY"><code>RPM-GPG-KEY</code></a> (when signed)</li>
 </ul>
 </body>
