@@ -6,6 +6,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   build:
@@ -42,10 +43,13 @@ jobs:
       - name: Create repodata
         run: createrepo_c repo/packages/
 
-      - name: Commit packages to repository
+      - name: Create branch and commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          BRANCH="chore/publish-${RELEASE_TAG}"
+          git checkout -b "$BRANCH"
 
           git add repo/packages/
           if git diff --cached --quiet; then
@@ -54,4 +58,15 @@ jobs:
           fi
 
           git commit -m "Publish packages for ${RELEASE_TAG}"
-          git push
+          git push -u origin "$BRANCH"
+
+      - name: Create pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="chore/publish-${RELEASE_TAG}"
+          gh pr create \
+            --title "Publish packages for ${RELEASE_TAG}" \
+            --body "Automated release of ${RELEASE_TAG}" \
+            --base develop \
+            --head "$BRANCH"
