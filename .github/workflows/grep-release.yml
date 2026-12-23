@@ -13,6 +13,11 @@ jobs:
     env:
       RELEASE_TAG: ${{ github.event.client_payload.release_tag }}
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          ref: develop
+
       - name: Install createrepo_c
         run: |
           sudo apt-get update
@@ -47,4 +52,3 @@ jobs:
 
           git commit -m "Publish packages for ${RELEASE_TAG}"
           git push
-          
