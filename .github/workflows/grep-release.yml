@@ -1,0 +1,28 @@
+name: Grep release
+
+on:
+  repository_dispatch:
+    types: [publish-packages]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      RELEASE_TAG: ${{ github.event.client_payload.release_tag }}
+    steps:
+      - name: Install createrepo_c
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y createrepo-c
+
+      - name: Create directory
+        run: mkdir -p repo/packages
+
+      - name: Get release
+        run: |
+          test -n "$RELEASE_TAG"
+          curl -fL "https://github.com/Hans-4/joplin-search-provider/releases/download/${RELEASE_TAG}/joplin-search-provider-${RELEASE_TAG}.el10.x86_64.rpm" \
+            -o "repo/packages/joplin-search-provider-${RELEASE_TAG}.el10.x86_64.rpm"
+
+      - name: Create repodata
+        run: createrepo_c repo/packages/
