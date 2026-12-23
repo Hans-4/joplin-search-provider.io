@@ -4,6 +4,9 @@ on:
   repository_dispatch:
     types: [publish-packages]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,3 +33,18 @@ jobs:
 
       - name: Create repodata
         run: createrepo_c repo/packages/
+
+      - name: Commit packages to repository
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add repo/packages/
+          if git diff --cached --quiet; then
+            echo "No package changes to commit"
+            exit 0
+          fi
+
+          git commit -m "Publish packages for ${RELEASE_TAG}"
+          git push
+          
