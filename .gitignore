@@ -1,3 +1,4 @@
 site/
 *.rpm
 !repo/.gitkeep
+!repo/packages/*.rpm
