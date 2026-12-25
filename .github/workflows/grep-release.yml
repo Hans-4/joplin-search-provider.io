@@ -62,7 +62,7 @@ jobs:
 
       - name: Create pull request
         env:
-          GH_TOKEN: ${{ secrets.REPO_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           BRANCH="chore/publish-${RELEASE_TAG}"
           gh pr create \
