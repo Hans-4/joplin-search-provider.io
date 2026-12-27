@@ -1,7 +1,0 @@
-[my-pages-rpms]
-name=My project RPMs (GitHub Pages)
-baseurl=https://USER.github.io/REPO/repo/
-enabled=1
-gpgcheck=1
-# Public key published next to the repo (see packaging/gpg/ and CI).
-gpgkey=https://USER.github.io/REPO/RPM-GPG-KEY

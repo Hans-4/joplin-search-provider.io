@@ -1,0 +1,6 @@
+[joplin-search-provider]
+name=Joplin Search Provider
+baseurl=https://hans-4.github.io/joplin-search-provider.io/repo/packages/
+enabled=1
+gpgcheck=1
+gpgkey=https://hans-4.github.io/joplin-search-provider.io/RPM-GPG-KEY
